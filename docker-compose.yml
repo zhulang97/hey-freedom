@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    containerName: heyfreedom-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:root123456}
+      MYSQL_DATABASE: heyfreedom
+      MYSQL_USER: heyfreedom
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:heyfreedom123}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    containerName: heyfreedom-backend
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/heyfreedom?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false
+      - SPRING_DATASOURCE_USERNAME=heyfreedom
+      - SPRING_DATASOURCE_PASSWORD=${MYSQL_PASSWORD:heyfreedom123}
+      - DB_PASSWORD=${MYSQL_PASSWORD:heyfreedom123}
+      - BAIDU_API_KEY=${BAIDU_API_KEY:}
+      - BAIDU_SECRET_KEY=${BAIDU_SECRET_KEY:}
+      - WECHAT_APP_ID=${WECHAT_APP_ID:}
+      - WECHAT_APP_SECRET=${WECHAT_APP_SECRET:}
+    depends_on:
+      - mysql
+
+volumes:
+  mysql-data:

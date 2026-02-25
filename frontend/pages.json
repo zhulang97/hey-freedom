@@ -1,0 +1,51 @@
+{
+	"pages": [
+		"pages/index/index",
+		"pages/index/setup",
+		"pages/treehole/index",
+		"pages/treehole/detail",
+		"pages/treehole/publish",
+		"pages/fund/index",
+		"pages/fund/history",
+		"pages/mine/index",
+		"pages/mine/wishlist"
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "喂自由",
+		"navigationBarBackgroundColor": "#FAFAFA",
+		"backgroundColor": "#FAFAFA"
+	},
+	"tabBar": {
+		"color": "#999999",
+		"selectedColor": "#7BA7BC",
+		"backgroundColor": "#FFFFFF",
+		"borderStyle": "white",
+		"list": [
+			{
+				"pagePath": "pages/index/index",
+				"text": "首页",
+				"iconPath": "static/tab-home.png",
+				"selectedIconPath": "static/tab-home-active.png"
+			},
+			{
+				"pagePath": "pages/treehole/index",
+				"text": "树洞",
+				"iconPath": "static/tab-treehole.png",
+				"selectedIconPath": "static/tab-treehole-active.png"
+			},
+			{
+				"pagePath": "pages/fund/index",
+				"text": "基金",
+				"iconPath": "static/tab-fund.png",
+				"selectedIconPath": "static/tab-fund-active.png"
+			},
+			{
+				"pagePath": "pages/mine/index",
+				"text": "我的",
+				"iconPath": "static/tab-mine.png",
+				"selectedIconPath": "static/tab-mine-active.png"
+			}
+		]
+	}
+}
